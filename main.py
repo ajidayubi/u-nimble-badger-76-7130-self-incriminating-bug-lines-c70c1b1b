@@ -18,8 +18,9 @@ LINE = (
 
 
 def main():
-    assert 1 <= len(LINE) <= 200
-    assert "\n" not in LINE
+    # Gate self-check before writing: one line, 1 to 200 characters.
+    if not 1 <= len(LINE) <= 200 or "\n" in LINE:
+        raise SystemExit("entry line breaks the one-line 200 gate")
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w",
